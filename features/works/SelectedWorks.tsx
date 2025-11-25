@@ -2,6 +2,7 @@
 
 import { useRef, useState, useCallback } from "react";
 import { motion, useMotionValue, useSpring, AnimatePresence } from "framer-motion";
+import { TextScramble } from "@/ui/TextScramble";
 
 interface Project {
   id: string;
@@ -191,7 +192,7 @@ function ProjectItem({ project, index, onHover, isActive }: ProjectItemProps) {
               fontStyle: isActive ? "italic" : "normal",
             }}
           >
-            {project.title}
+            <TextScramble text={project.title} isActive={isActive} />
           </motion.h3>
         </div>
 

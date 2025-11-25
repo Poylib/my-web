@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { CustomCursor, NoiseOverlay } from "@/ui";
+import { CustomCursor, NoiseOverlay, Marquee } from "@/ui";
 import {
   Hero,
   Manifesto,
@@ -43,11 +43,35 @@ export default function Home() {
         {/* Manifesto - Scrollytelling */}
         <Manifesto />
 
+        {/* Marquee Band 1 */}
+        <Marquee 
+          text="Frontend Developer" 
+          direction="left" 
+          speed={25}
+          className="border-y border-border py-10 my-24 bg-canvas/80 backdrop-blur-md relative z-0"
+        />
+
         {/* Selected Works - Editorial List */}
         <SelectedWorks />
 
+        {/* Marquee Band 2 - Between Works and Capabilities */}
+        <Marquee 
+          text="Pixel Perfect" 
+          direction="right" 
+          speed={20}
+          className="border-y border-border py-10 my-24 bg-canvas/80 backdrop-blur-md relative z-0"
+        />
+
         {/* Capability Grid - Bento Box */}
         <CapabilityGrid />
+
+        {/* Marquee Band 3 */}
+        <Marquee 
+          text="Creative Technologist" 
+          direction="left" 
+          speed={30}
+          className="border-y border-border py-10 my-24 bg-canvas/80 backdrop-blur-md relative z-0"
+        />
 
         {/* The Lab - Horizontal Gallery */}
         <TheLab />

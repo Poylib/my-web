@@ -3,6 +3,7 @@
 import { useRef, useEffect, useState } from "react";
 import { motion, useScroll, useTransform, useMotionValue, useSpring } from "framer-motion";
 import { MagneticButton } from "@/ui/MagneticButton";
+import { SplitText } from "@/ui/SplitText";
 
 export function Hero() {
   const containerRef = useRef<HTMLElement>(null);
@@ -28,8 +29,8 @@ export function Hero() {
   const mouseYSpring = useSpring(mouseY, springConfig);
 
   // Transform values for skew effect
-  const skewX = useTransform(mouseXSpring, [0, 1], [-3, 3]);
-  const skewY = useTransform(mouseYSpring, [0, 1], [-2, 2]);
+  const skewX = useTransform(mouseXSpring, [0, 1], [-2, 2]);
+  const skewY = useTransform(mouseYSpring, [0, 1], [-1, 1]);
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -74,21 +75,12 @@ export function Hero() {
       >
         {/* Top Left Text - CREATIVE */}
         <motion.div
-          className="relative"
+          className="relative overflow-hidden"
           style={{ y: y1, skewX, skewY }}
         >
-          <motion.h1
-            className="heading-massive text-text-primary leading-[0.85] select-none"
-            initial={{ opacity: 0, y: 100 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 1.2,
-              ease: [0.16, 1, 0.3, 1],
-              delay: 0.2,
-            }}
-          >
-            <span className="block text-left">CREATIVE</span>
-          </motion.h1>
+          <h1 className="heading-massive text-text-primary leading-[0.85] select-none text-left">
+            <SplitText text="CREATIVE" delay={0.2} />
+          </h1>
         </motion.div>
 
         {/* Center CTA Button */}
@@ -99,7 +91,7 @@ export function Hero() {
           transition={{
             duration: 0.8,
             ease: [0.16, 1, 0.3, 1],
-            delay: 0.6,
+            delay: 0.8,
           }}
         >
           <MagneticButton
@@ -114,21 +106,12 @@ export function Hero() {
 
         {/* Bottom Right Text - DEVELOPER */}
         <motion.div
-          className="relative"
+          className="relative overflow-hidden"
           style={{ y: y2, skewX, skewY }}
         >
-          <motion.h1
-            className="heading-massive text-text-primary leading-[0.85] select-none"
-            initial={{ opacity: 0, y: 100 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 1.2,
-              ease: [0.16, 1, 0.3, 1],
-              delay: 0.4,
-            }}
-          >
-            <span className="block text-right">DEVELOPER</span>
-          </motion.h1>
+          <h1 className="heading-massive text-text-primary leading-[0.85] select-none text-right">
+            <SplitText text="DEVELOPER" delay={0.4} />
+          </h1>
         </motion.div>
       </motion.div>
 
@@ -138,7 +121,7 @@ export function Hero() {
         style={{ left: 'var(--padding-x)' }}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 0.5 }}
+        transition={{ delay: 1.2, duration: 0.5 }}
       >
         <span className="caption block">Based in Seoul</span>
         <span className="caption block text-accent">Available 2025</span>
@@ -149,7 +132,7 @@ export function Hero() {
         style={{ right: 'var(--padding-x)' }}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.2, duration: 0.5 }}
+        transition={{ delay: 1.4, duration: 0.5 }}
       >
         <span className="caption block text-right">Frontend Dev</span>
         <span className="caption block text-right text-text-muted">& UI Designer</span>
@@ -160,7 +143,7 @@ export function Hero() {
         className="absolute bottom-8 left-1/2 -translate-x-1/2"
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.5, duration: 0.5 }}
+        transition={{ delay: 1.6, duration: 0.5 }}
       >
         <motion.div
           className="flex flex-col items-center gap-3"
@@ -175,28 +158,6 @@ export function Hero() {
           <div className="w-px h-12 bg-gradient-to-b from-accent to-transparent" />
         </motion.div>
       </motion.div>
-
-      {/* SVG Filter for Liquid Effect */}
-      <svg className="absolute w-0 h-0" aria-hidden="true">
-        <defs>
-          <filter id="liquid">
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency="0.01"
-              numOctaves="3"
-              result="noise"
-            />
-            <feDisplacementMap
-              in="SourceGraphic"
-              in2="noise"
-              scale="10"
-              xChannelSelector="R"
-              yChannelSelector="G"
-            />
-          </filter>
-        </defs>
-      </svg>
     </section>
   );
 }
-
