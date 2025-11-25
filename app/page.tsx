@@ -1,44 +1,60 @@
-import { Hero } from '@/components/Hero';
-import { AdvancedBentoGrid } from '@/components/AdvancedBentoGrid';
-import { InfiniteMarquee } from '@/components/InfiniteMarquee';
-import { ProcessSection } from '@/components/ProcessSection';
-import { Footer } from '@/components/Footer';
-import { AnimatedBackground } from '@/components/AnimatedBackground';
-import { CustomCursor } from '@/components/CustomCursor';
-import { FloatingDock } from '@/components/FloatingDock';
+"use client";
+
+import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
+import { CustomCursor, NoiseOverlay } from "@/ui";
+import {
+  Hero,
+  Manifesto,
+  SelectedWorks,
+  CapabilityGrid,
+  TheLab,
+  Footer,
+} from "@/features";
 
 export default function Home() {
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  if (!isMounted) {
+    return null;
+  }
+
   return (
-    <main className="relative w-full overflow-x-hidden bg-background selection:bg-white/10 selection:text-white">
-      <AnimatedBackground />
+    <>
+      {/* Custom Cursor */}
       <CustomCursor />
-      
-      {/* Section 1: Hero - The "Bold Declaration" */}
-      <section id="home">
-        <Hero 
-          headline="Crafting Interfaces" 
-          subtext="Digital experiences that blend aesthetics with function."
-        />
-      </section>
 
-      {/* Section 2: Infinite Marquee - "Hypnotic Flow" */}
-      <InfiniteMarquee />
+      {/* Noise Overlay */}
+      <NoiseOverlay opacity={0.03} />
 
-      {/* Section 3: Bento Grid - "Work & Story" */}
-      <section id="work">
-        <AdvancedBentoGrid />
-      </section>
+      {/* Main Content */}
+      <motion.main
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5 }}
+      >
+        {/* Hero Section */}
+        <Hero />
 
-      {/* Section 4: Process - "Scrolltelling" */}
-      <section id="process">
-        <ProcessSection />
-      </section>
+        {/* Manifesto - Scrollytelling */}
+        <Manifesto />
 
-      {/* Footer - "Parallax Reveal" */}
-      <Footer />
+        {/* Selected Works - Editorial List */}
+        <SelectedWorks />
 
-      {/* Navigation */}
-      <FloatingDock />
-    </main>
+        {/* Capability Grid - Bento Box */}
+        <CapabilityGrid />
+
+        {/* The Lab - Horizontal Gallery */}
+        <TheLab />
+
+        {/* Footer - Grand Finale */}
+        <Footer />
+      </motion.main>
+    </>
   );
 }

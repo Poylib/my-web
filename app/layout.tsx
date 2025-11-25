@@ -1,100 +1,75 @@
-import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
-import './globals.css';
-import { SmoothScroll } from '@/components/SmoothScroll';
-import { NoiseOverlay } from '@/components/NoiseOverlay';
-import { StructuredData } from '@/components/StructuredData';
-import { blogPosts } from '@/lib/blogPosts';
+import type { Metadata, Viewport } from "next";
+import { Inter, Space_Grotesk } from "next/font/google";
+import "./globals.css";
+import { Providers } from "./providers";
 
+// Font Setup - Using Google Fonts for reliability
 const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+});
+
+// Space Grotesk as a similar alternative to Clash Display
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-display",
+  weight: ["500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: 'Creative Developer Portfolio | 프론트엔드 개발자',
-    template: '%s | Creative Developer Portfolio',
-  },
-  description: 'Next.js와 React를 활용한 모던 웹 개발 포트폴리오. 프론트엔드 개발, 웹 애니메이션, UI/UX 디자인에 대한 인사이트와 프로젝트를 공유합니다.',
+  title: "NEXUS | Creative Frontend Developer",
+  description:
+    "A high-fidelity, digital brutalist portfolio featuring kinetic typography, smooth scrolling, and interactive WebGL-style effects.",
   keywords: [
-    '프론트엔드 개발자',
-    'Next.js',
-    'React',
-    'TypeScript',
-    '웹 개발',
-    '포트폴리오',
-    '블로그',
-    'Framer Motion',
-    '웹 디자인',
-    'UI/UX',
+    "Frontend Developer",
+    "Creative Developer",
+    "React",
+    "Next.js",
+    "Portfolio",
+    "Web Design",
+    "UI/UX",
   ],
-  authors: [{ name: 'Creative Developer' }],
-  creator: 'Creative Developer',
-  publisher: 'Creative Developer',
-  formatDetection: {
-    email: false,
-    address: false,
-    telephone: false,
-  },
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://yourdomain.com'),
-  alternates: {
-    canonical: '/',
-  },
+  authors: [{ name: "NEXUS" }],
+  creator: "NEXUS",
   openGraph: {
-    type: 'website',
-    locale: 'ko_KR',
-    url: '/',
-    title: 'Creative Developer Portfolio | 프론트엔드 개발자',
-    description: 'Next.js와 React를 활용한 모던 웹 개발 포트폴리오. 프론트엔드 개발, 웹 애니메이션, UI/UX 디자인에 대한 인사이트와 프로젝트를 공유합니다.',
-    siteName: 'Creative Developer Portfolio',
-    images: [
-      {
-        url: '/og-image.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Creative Developer Portfolio',
-      },
-    ],
+    type: "website",
+    locale: "en_US",
+    url: "https://nexus.dev",
+    title: "NEXUS | Creative Frontend Developer",
+    description:
+      "A high-fidelity, digital brutalist portfolio featuring kinetic typography and interactive effects.",
+    siteName: "NEXUS Portfolio",
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Creative Developer Portfolio | 프론트엔드 개발자',
-    description: 'Next.js와 React를 활용한 모던 웹 개발 포트폴리오',
-    images: ['/og-image.jpg'],
+    card: "summary_large_image",
+    title: "NEXUS | Creative Frontend Developer",
+    description: "Digital Brutalism meets Kinetic Elegance",
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
   },
-  verification: {
-    // Google Search Console verification code (if needed)
-    // google: 'your-google-verification-code',
-  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0a0a0a",
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html lang="ko" className="scroll-smooth">
-      <body className={`${inter.variable} antialiased`}>
-        <StructuredData blogPosts={blogPosts} />
-        <SmoothScroll />
-        <NoiseOverlay />
-        {children}
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
+      <body className="bg-canvas text-text-primary antialiased">
+        <Providers>{children}</Providers>
       </body>
     </html>
   );
 }
-

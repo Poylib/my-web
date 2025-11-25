@@ -1,0 +1,2 @@
+export { Manifesto } from "./Manifesto";
+
